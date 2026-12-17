@@ -1,7 +1,7 @@
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)],main=$('#main'), viewer=$('#overlay'), large=$('#large');
 const names=['Explorar','Órbita','Archivo','Cruces','RIBOSS','Tipo y color'],routes=[0,6,1,2,3,5],labels=['Espacios','Web','Presentaciones','Comunicaciones','Redes sociales'];
 const pad=i=>String(i).padStart(2,'0'),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),clean=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-const icons={bookmark:'M6 4Q6 3 7 3H17Q18 3 18 4V21L12 17L6 21Z',full:'M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15',exit:'M9 4V9H4M15 4V9H20M15 20V15H20M9 20V15H4',next:'M4 12H20M13 5L20 12L13 19',prev:'M20 12H4M11 5L4 12L11 19',go:'M5 19L19 5M6 5H19V18',down:'M5 9L12 16L19 9',plus:'M12 5V19M5 12H19',minus:'M5 12H19',play:'M7 4L20 12L7 20Z',layers:'M2 7L12 2L22 7L12 12ZM2 12L12 17L22 12M2 17L12 22L22 17',grid:'M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z',x:'M5 5L19 19M19 5L5 19',search:'M17 10.5A6.5 6.5 0 1 1 4 10.5A6.5 6.5 0 1 1 17 10.5ZM15 15L21 21',zoom:'M17 10.5A6.5 6.5 0 1 1 4 10.5A6.5 6.5 0 1 1 17 10.5ZM15 15L21 21M8 10.5H13M10.5 8V13',download:'M12 3V15M7 10L12 15L17 10M4 15V20H20V15',swap:'M3 8H20L15 3M21 16H4L9 21',divider:'M12 2V22M8 9L5 12L8 15M16 9L19 12L16 15',check:'M4 12L10 18L21 6',back:'M5 10A8 8 0 1 1 6 17M5 4V10H11',clip:'M4 4H20V20H4ZM4 9H20M8 4L10 9M14 4L16 9',copy:'M9 9H20V20H9ZM5 15H4V4H15V5',pause:'M8 5V19M16 5V19'};
+const icons={reset:"M3 10A9 9 0 1 1 5 18M3 4V10H9",bookmark:'M6 4Q6 3 7 3H17Q18 3 18 4V21L12 17L6 21Z',full:'M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15',exit:'M9 4V9H4M15 4V9H20M15 20V15H20M9 20V15H4',next:'M4 12H20M13 5L20 12L13 19',prev:'M20 12H4M11 5L4 12L11 19',go:'M5 19L19 5M6 5H19V18',down:'M5 9L12 16L19 9',plus:'M12 5V19M5 12H19',minus:'M5 12H19',play:'M7 4L20 12L7 20Z',layers:'M2 7L12 2L22 7L12 12ZM2 12L12 17L22 12M2 17L12 22L22 17',grid:'M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z',x:'M5 5L19 19M19 5L5 19',search:'M17 10.5A6.5 6.5 0 1 1 4 10.5A6.5 6.5 0 1 1 17 10.5ZM15 15L21 21',zoom:'M17 10.5A6.5 6.5 0 1 1 4 10.5A6.5 6.5 0 1 1 17 10.5ZM15 15L21 21M8 10.5H13M10.5 8V13',download:'M12 3V15M7 10L12 15L17 10M4 15V20H20V15',swap:'M3 8H20L15 3M21 16H4L9 21',divider:'M12 2V22M8 9L5 12L8 15M16 9L19 12L16 15',check:'M4 12L10 18L21 6',back:'M5 10A8 8 0 1 1 6 17M5 4V10H11',clip:'M4 4H20V20H4ZM4 9H20M8 4L10 9M14 4L16 9',copy:'M9 9H20V20H9ZM5 15H4V4H15V5',pause:'M8 5V19M16 5V19'};
 const I=(name,n=18,fill=false)=>'<svg width="'+n+'" height="'+n+'" aria-hidden="true" viewBox="0 0 24 24" class="icon'+name+'" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="'+(fill||name==='play'?'currentColor':'none')+'"><path d="'+icons[name]+'"/></svg>';
 const B=(a,title,icon,value='',css='round',n=18)=>`<button class="${css}" data-a="${a}" data-v="${value}" aria-label="${title}" title="${title}">${I(icon,n)}</button>`;
 const L=(url,title)=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${title}${I('go',15)}</a>`;
@@ -31,25 +31,25 @@ function drawHeader(){
 }
 function go(s,c=-1){section=Number(s);filter=+c;query='';kind='Todas';use='Todos';if(section===2)compare=false;paint();window.scrollTo(0,0)}
 function paint(){
- clearPlanet?.();clearScan?.();drawHeader();
+ thoraxView?.destroy();thoraxView=null;clearPlanet?.();clearScan?.();drawHeader();
  if(section===0)home();else if(section===2)cross();else if(section===3)riboss();else if(section===5)studio();else if(section===6)planet();else archive();
 }
 function appear(el){if(!reduced.matches)el.animate([{opacity:.3,transform:'translateY(9px)'},{opacity:1,transform:'none'}],{duration:300,easing:'cubic-bezier(.23,1,.32,1)'})}
 function home(){
  let c=chapters[ch],r=ref(c.at),[a,b]=c.title.split(' '),credit=[['Robot Anatomy','Yauhen Kavaleu'],['Hologram','WantLine'],['Estudio de arcos','Imagen generada con IA'],['The Neuraverse','NEURA Robotics'],['4NE1 Teaser','Studio Float']][ch];
- if(!ch&&bones){credit=['Estudio costal','Imagen con IA'];a='Arcos';b='costales'}
- main.innerHTML=`<section class="stage">
+ if(!ch&&bones){credit=['Ver placas','Titanio'];a='Anatomía';b='costal'}
+ main.innerHTML=`<section class="stage ${!ch&&bones?'hasBody':''}">
  ${anatomyScene(c,credit)}
  <div class="heroBody"><div class="intro">
  <div class="aHead"><div class="kicker">Territorio ${pad(ch+1)} <i>/ 05</i></div>${!ch?anatomyTabs():""}</div>
- <h1 class="big">${a} <em>${b}</em></h1><p>${!ch?(bones?'Recorre las costillas para ver cómo se unen el vidrio y el metal bajo la superficie.':'Recorre la cabeza con el cursor o el dedo para revelar el mecanismo bajo el vidrio.'):c.summary}</p>
- <div class="btns"><button class="solid" data-a="collection">Ver ${c.ids.length} referencias ${I('next',18)}</button><button class="flat" data-a="reel"><span class="play">${I('play',15)}</span>Ver secuencia</button></div>
+ <h1 class="big">${a} <em>${b}</em></h1><p>${!ch?(bones?'Arrastra para girar la androide. Recorre la cintura con la luz azul para ver las placas bajo el vidrio.':'Recorre la cabeza con el cursor o el dedo para revelar el mecanismo bajo el vidrio.'):c.summary}</p>
+ <div class="btns">${!ch&&bones?`<button class="solid" data-a="ribStudy" data-v="pair">Antes y después ${I("next",18)}</button><button class="flat" data-a="ribStudy" data-v="motion"><span class="play">${I("play",15)}</span>Ver cambio</button>`:`<button class="solid" data-a="collection">Ver ${c.ids.length} referencias ${I('next',18)}</button><button class="flat" data-a="reel"><span class="play">${I('play',15)}</span>Ver secuencia</button>`}</div>
  </div></div>
  <button class="sourceTag" data-a="cover" aria-label="Abrir ${credit[0]}"><svg class="leader" aria-hidden="true" viewBox="0 0 110 44" preserveAspectRatio="none"><path d="M0 3 H54 L94 43 H110" fill="none" stroke="currentColor" stroke-width=".9"/><circle cx="2" cy="3" r="2.8" fill="currentColor"/></svg><span class="target">${I('plus',19)}</span><span><b>${credit[0]}</b><small>${credit[1]}</small></span></button>
  ${ch===0?'<div class="depth"><button data-a="depth" data-v="-100">Estructura</button><input aria-label="Capas de la figura, desde la estructura hasta la cubierta de vidrio" type="range" min="-100" max="100" step="1" value="'+depth+'" id="depth" title="Desliza para explorar las capas"><button data-a="depth" data-v="100">Vidrio</button></div>':''}
  <div class="reel"><div class="spread railHead"><div class="micro">${I('layers',16)} Territorios visuales</div><div class="hair"></div><div class="tools">${B('turn','Territorio anterior','prev','-1','compact',17)}${B('turn','Siguiente territorio','next','1','compact',17)}</div></div>
  <div class="rail" aria-label="Elegir territorio">${chapters.map((t,j)=>`<button data-a="chapter" data-v="${j}" class="tile" aria-pressed="${j===ch}">${img(t.thumb,'',true)}<span class="row"><span class="meta">${pad(j+1)}</span>${ch===j?'<i class="active"></i>':''}</span><b>${t.title}</b></button>`).join('')}</div></div></section>`;
- if(!ch){setDepth(depth);scanMount()}fitHeading();document.fonts?.ready.then(fitHeading);if(innerWidth<761){let rail=$('.rail');rail.scrollLeft=$('.tile[aria-pressed=true]').offsetLeft-rail.offsetLeft-16}
+ if(!ch){if(bones)thoraxView=mountTorso($(".stage"),true);else scanMount();setDepth(depth)}fitHeading();document.fonts?.ready.then(fitHeading);if(innerWidth<761){let rail=$('.rail');rail.scrollLeft=$('.tile[aria-pressed=true]').offsetLeft-rail.offsetLeft-16}
  if(!reduced.matches){
  appear($('.intro'));$('.art').animate([{opacity:.3},{opacity:1}],{duration:500,easing:'ease-out'})
  }
@@ -58,7 +58,7 @@ function home(){
 function setDepth(value){
  depth=+value;let d=depth/100,t=$('#depth');
  t.value=depth;t.setAttribute('aria-valuetext',d===0?'Perfil central':d<0?'Estructura '+Math.abs(depth)+' %':'Vidrio '+depth+' %');
- if(bones){$('#frost').style.opacity=Math.max(0,.48+d*(d<0?.48:.52));return}
+ if(bones){thoraxView?.layer(d);return}
  $('#phase5').style.opacity=Math.max(0,d);
  $('#phase2').style.opacity=Math.max(0,Math.min(1,-d*1.7));
  $('#phase0').style.opacity=Math.max(0,-d*2.4-1.4);
@@ -151,7 +151,7 @@ function showStill(d=0){
  $('#colors').innerHTML=`<div class="reading"><div class="micro">Color de ${v?'la vista previa':'la imagen'}</div>${palette(id)}<span class="hint">Toca un color para copiar su código.</span></div>`;
 }
 function zoom(id){
- large.innerHTML=`<div class="zlayer"><div class="floattools tools">${B('zscale','Alternar aumento','zoom')}${B('zclose','Cerrar ampliación','x')}</div><div class="scrollzoom"><button data-a="zscale" aria-label="Alternar aumento">${img(id,id==='arcos'?'Estudio visual de arcos':id==='costal'?'Estudio costal generado con IA':owner(id).title)}</button></div></div>`;
+ large.innerHTML=`<div class="zlayer"><div class="floattools tools">${B('zscale','Alternar aumento','zoom')}${B('zclose','Cerrar ampliación','x')}</div><div class="scrollzoom"><button data-a="zscale" aria-label="Alternar aumento">${img(id,id==='arcos'?'Estudio visual de arcos':owner(id).title)}</button></div></div>`;
  large.showModal()
 }
 function jump(d){
@@ -184,14 +184,6 @@ function cross(){
  centerTabs();if(compare)wipe();appear($('.comparePane'))
 }
 function wipe(){let di=$('.di');di.style.setProperty('--pos',pos+'%')}
-function riboss(){
- main.innerHTML=`<section class="ribs"><div class="ribArt">${img('arcos','Estudio abstracto en vidrio y metal inspirado en la geometría costal')}</div><div class="ribBody"><div class="kicker">Contexto &nbsp; / &nbsp; HAV Academy</div>
- <h2>RIBOSS</h2>
- <p>El Dr. Hugo Aguilar Villa describe RIBOSS como una técnica de remodelación costal con osteosíntesis. Para el moodboard, nos interesa una pregunta visual.</p>
- <h3>¿Cómo mostrar la estructura sin perder el contorno?</h3><p>En el perfil de Kavaleu, la envoltura y el mecanismo se leen al mismo tiempo. Aquí exploramos esa relación en una serie de arcos de vidrio.</p>
- <div class="tools"><button class="solid" data-a="subject" data-v="1">Explorar costillas ${I('next')}</button>${L('https://havplasticsurgery.com/riboss/','Fuente de HAV')}</div>
- </div><button class="rcredit" data-a="zoom" data-v="arcos">${I('zoom')}<span>Estudio de arcos · Imagen generada con IA<small>Exploración abstracta, sin valor anatómico ni clínico.</small></span></button></section>`
-}
 function setPair(n,j){
  let p=pairs[lane]||paths[lane].slice(2,4);p[j]=ref(n).ids[0];pairs[lane]=p;persist();cross()
 }
@@ -205,8 +197,8 @@ document.addEventListener('fullscreenchange',drawHeader);
 document.addEventListener('click',async e=>{
  let target=e.target.closest('[data-a]');if(!target)return;let {a,v}=target.dataset,n=+v;
  switch(a){
- case 'depth':setDepth(depth===n?0:n);break;case 'page':showLight(false);go(n);break;case 'home':bones=false;depth=0;ch=0;go(0);break;case 'saved':go(4);break;
- case 'chapter':change(n);break;case 'turn':change(ch+n);break;case 'subject':chooseSubject(n);break;case 'cover':(!ch&&bones)?zoom('costal'):chapters[ch].at?detail(chapters[ch].at):go(3);break;
+ case 'depth':setDepth(depth===n?0:n);break;case 'page':showLight(false);if(n===3)ribMode='pair';go(n);break;case 'home':bones=false;depth=0;ch=0;go(0);break;case 'saved':go(4);break;
+ case 'chapter':change(n);break;case 'turn':change(ch+n);break;case 'subject':chooseSubject(n);break;case 'ribStudy':showRiboss(v);break;case 'cover':(!ch&&bones)?showRiboss('plate'):chapters[ch].at?detail(chapters[ch].at):go(3);break;
  case 'collection':go(1,ch);break;case 'filter':filter=n;archive();break;
  case 'save':toggleSave(n);break;case 'export':download();break;
  case 'detail':detail(n);break;case 'related':{let idx=mode==='motion'?ref(n).ids.indexOf(chapters[ch].reel.split(' ')[reelIdx]):0;detail(n,Math.max(0,idx));if(!queue.includes(n))queue=chapters[ref(n).ch].ids;break}case 'exact':detail(owner(v).n,owner(v).ids.indexOf(v));break;
@@ -225,7 +217,7 @@ document.addEventListener('click',async e=>{
 });
 viewer.oncancel=e=>{e.preventDefault();closeView()};large.onclose=()=>large.replaceChildren();
 window.addEventListener('keydown',e=>{
- if(!panel.hidden||large.open||e.target.matches('input,select,textarea,video')||e.metaKey||e.altKey||e.ctrlKey)return;
+ if(!panel.hidden||large.open||e.target.matches('input,select,textarea,video,canvas')||e.metaKey||e.altKey||e.ctrlKey)return;
  let d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();
  if(viewer.open){if(mode==='detail'&&focusRef.ids.length>1&&!e.shiftKey)showStill(d);else jump(d)}
  else if(section===0)change(ch+d);else if(section===2){lane=(lane+d+5)%5;cross()}
@@ -244,7 +236,7 @@ function paletteFor(base){
 }
 $('#leaveLight').innerHTML=I('x',16);
 function lighting(base=root.dataset.base){
- root.dataset.base=base;paletteFor(base);
+ root.dataset.base=base;paletteFor(base);thoraxView?.refresh()
  for(let slider of [power,glass])slider.style.setProperty('--fill',slider.value+'%');
  root.style.setProperty('--power',power.value/100);
  root.style.setProperty('--glass-level',glass.value/100);

@@ -1,10 +1,11 @@
 let bones=false,clearScan=null,clearPlanet=null;
 function anatomyScene(c,credit){
  if(ch!==0)return `<div class="art c${ch}"><div class="scan">${img(c.art,credit[0])}</div></div><button class="heroImg" data-a="cover" aria-label="Ver ${credit[0]}"></button>`;
- let plates=bones?['frost']:['phase2','phase0','phase5'];
- return `<div class="art c0 ${bones?'costal':'robot'}">
- <div class="scan">${img(bones?'costal':c.art,credit[0])}${plates.map(id=>'<img aria-hidden="true" alt="" class="slice" id="'+id+'" src="'+asset(id)+'">').join('')}</div>
- <div class="scope" aria-hidden="true"><div class="veil">${img(bones?'frost':'phase5')}</div><div class="expose">${img(bones?'costal':'phase2')}</div></div>
+ if(bones)return `<div class="art machine">${torsoPanel('hero','Androide con remodelación costal y placas de titanio')}</div>`;
+ let plates=['phase2','phase0','phase5'];
+ return `<div class="art c0 robot">
+ <div class="scan">${img(c.art,credit[0])}${plates.map(id=>'<img aria-hidden="true" alt="" class="slice" id="'+id+'" src="'+asset(id)+'">').join('')}</div>
+ <div class="scope" aria-hidden="true"><div class="veil">${img('phase5')}</div><div class="expose">${img('phase2')}</div></div>
  <span class="beam"></span><span class="lens" aria-hidden="true"></span>
  <button class="sensor" data-a="cover" aria-label="Explorar ${credit[0]}. Mueve el puntero o arrastra para revelar la estructura. Pulsa para ampliar."></button>
  </div>`
@@ -20,7 +21,7 @@ function scanMount(){
  function draw(){
   frame=0;if(!active)return;
   const x=px-box.left,y=py-box.top;
-  const ox=box.width*(bones?.563:.355),oy=box.height*(bones?.453:.365);
+  const ox=box.width*(.355),oy=box.height*(.365);
   art.style.setProperty('--mx',(x-ox).toFixed(2)+'px');
   art.style.setProperty('--my',(y-oy).toFixed(2)+'px');
   scope.style.setProperty('--spot',x.toFixed(2)+'px '+y.toFixed(2)+'px');

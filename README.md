@@ -4,6 +4,17 @@
 
 Estudio de dirección visual para la academia del Dr. Hugo Aguilar. La selección propone preguntas para espacios, web, presentaciones, comunicaciones y redes. La identidad sigue abierta.
 
+## RIBOSS en 3D
+
+- [Costillas](https://yosoysamuelacuna.com/HAVACADEMY/MOODBOARD/#costillas) permite girar la androide y cambiar la transparencia de la carcasa.
+- [Antes y después](https://yosoysamuelacuna.com/HAVACADEMY/MOODBOARD/#riboss) sincroniza ambas cámaras. Arrastra sobre las figuras o enfoca el modelo y usa las flechas.
+- [Cambio](https://yosoysamuelacuna.com/HAVACADEMY/MOODBOARD/#cambio) muestra una transición controlada entre las dos formas.
+- [Placas](https://yosoysamuelacuna.com/HAVACADEMY/MOODBOARD/#placas) amplía las dos placas de un lado, con cuatro fijaciones por placa y un orificio central abierto.
+
+El modelo artístico ilustra una de las variantes descritas por [RIBOSS](https://riboss.com/) y por [Hugo Aguilar Villa y colaboradores](https://pmc.ncbi.nlm.nih.gov/articles/PMC11741130/). Los niveles tratados dependen de la anatomía. La deformación, las proporciones y los elementos mecánicos son ilustrativos. No reproduce una intervención individual ni predice resultados.
+
+La geometría se genera en MOODBOARD/js/torso.js con Three.js r181 (MIT) y sombreadores GLSL. El comparador y los gestos están en js/riboss.js. Con WebGL 2 se renderiza en tiempo real. Los buffers se reutilizan al girar el torso. En equipos sin aceleración compatible se ofrecen vistas estáticas del mismo modelo.
+
 ## Presentar
 
 1. Abre el enlace en Chrome y activa la pantalla completa desde la esquina superior derecha.
@@ -18,12 +29,12 @@ Estudio de dirección visual para la academia del Dr. Hugo Aguilar. La selecció
 
 - `MOODBOARD/js/data.js` contiene la selección, los territorios y los cruces. En `archivo.js` están las fuentes y los metadatos de cada medio.
 - `app.js` maneja el archivo, las notas, las secuencias, el visor y los controles de iluminación.
-- `art.js` alinea las capas de cada figura. `planet.js` calcula las posiciones tridimensionales y proyecta las referencias en la esfera. `studio.js` administra letras, escalas de color y exportación.
+- `art.js` alinea las capas de la cabeza. `planet.js` calcula las posiciones tridimensionales y proyecta las referencias en la esfera. `studio.js` administra letras, escalas de color y exportación.
 - `css/`, `media/` y `fonts/` contienen los estilos, las piezas visuales y las tipografías con sus licencias.
 
 Para crear un HTML portátil, abre la terminal en la carpeta del proyecto y ejecuta `node herramientas/empacar.cjs` con Node.js 18 o posterior. El archivo resultante incluye las fuentes, las imágenes y los 15 clips locales. Los dos videos externos de Adobe y los enlaces de origen requieren internet.
 
 ## Créditos
 
-La referencia principal es [Robot Anatomy — By Human Hand, de Yauhen Kavaleu](https://www.behance.net/gallery/258223911/ROBOT-ANATOMY-BY-HUMAN-HAND-3D-series). El estudio de costillas y los arcos abstractos son exploraciones generadas con IA, sin valor anatómico ni clínico. Las demás obras se acreditan en cada ficha y en [Referencias](REFERENCIAS.md). Esta recopilación no concede permisos de reutilización comercial de las obras de terceros.
+La referencia principal es [Robot Anatomy — By Human Hand, de Yauhen Kavaleu](https://www.behance.net/gallery/258223911/ROBOT-ANATOMY-BY-HUMAN-HAND-3D-series). El torso de la androide es un modelo 3D original. Los arcos abstractos son un estudio gráfico generado con IA. Las demás obras se acreditan en cada ficha y en [Referencias](REFERENCIAS.md). Esta recopilación no concede permisos de reutilización comercial de las obras de terceros.
 

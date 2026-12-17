@@ -50,7 +50,7 @@ function studio(){
  main.innerHTML=`<section class="page studio"><div class="spread labIntro"><div><div class="kicker">Estudio visual</div><h2>Tipo y color</h2></div>
  <div class="tools"><button class="outline" id="specSave">Exportar estudio ${I('download',16)}</button><button class="solid tryIt">Probar en portada ${I('next',17)}</button></div></div>
  <div class="studySplit"><div class="typeStage">
- <div class="glassCrop" aria-hidden="true">${img('costal')}</div>
+ <div class="glassCrop" aria-hidden="true">${img('havfront')}</div>
  <div class="spread"><span class="micro" id="faceName"></span><button id="editWord">Editar texto ${I('pen',16)}</button></div>
  <input id="tester" type="text" maxlength="32" value="${esc(specimen)}" placeholder="Escribe aquí" aria-label="Texto de prueba" spellcheck="false"><div id="accents">Aa Bb Ññ Éé · 0123456789</div>
  <div class="specBottom"><p id="whyType"></p><div class="weight"><label for="weight">Peso</label><input type="range" id="weight"><output for="weight" id="mass"></output></div></div>

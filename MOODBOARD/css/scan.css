@@ -1,0 +1,41 @@
+.c0{--top:.416;--fromx:.355;--fromy:.365;--shape:url(#skull);--mx:0px;--my:0px}
+.c0.costal{--top:.5;--fromx:.563;--fromy:.453;--shape:url(#thorax);--size:min(46vw,67svh);--cy:42.5%}
+.c0 :is(.scope,.sensor){position:absolute;left:calc(var(--cx) - var(--size)*.5);top:calc(var(--cy) - var(--size)*var(--top));width:var(--size);height:var(--size);clip-path:var(--shape)}
+.c0 .sensor{pointer-events:auto;cursor:crosshair;touch-action:none;z-index:4;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.c0 .sensor:focus-visible{background:#005aff11}
+.c0:has(.sensor:focus-visible) .beam{filter:drop-shadow(0 0 12px #005aff)}
+.c0 .scope{pointer-events:none;opacity:0;transition:opacity .36s ease}
+.c0.scanning .scope{opacity:1;transition-duration:.24s}
+.scope>div{position:absolute;inset:0;overflow:hidden}
+.scope .veil{mask-image:radial-gradient(circle var(--reach) at var(--spot,50% 50%),transparent 38%,#0003 54%,#000 99%);opacity:var(--cover,.81)}
+.scope .expose{mask-image:radial-gradient(circle var(--reach) at var(--spot,50% 50%),#000 0%,#000 50%,transparent 98%)}
+.c0 .scope img{left:0;top:calc(var(--size)*-.3948);width:100%;height:auto;translate:none;mask-image:none;mix-blend-mode:normal}
+.c0.costal .scope img{top:0}
+.c0.costal .scan img{width:var(--size);height:auto;top:var(--cy);left:var(--cx);translate:-50% -50%!important;mask:none}
+.c0.costal .scan{mix-blend-mode:screen}
+:root[data-base=white] .c0.costal .scan{mix-blend-mode:multiply}
+:root[data-base=white] .c0.costal img{filter:grayscale(1) invert(1) contrast(1.14)}
+:root[data-base=white] .c0.costal .scope .expose img{filter:grayscale(1) brightness(1.5) invert(1) contrast(1.1)}
+:root[data-base=black] .c0 .scope .expose img{filter:grayscale(1) brightness(1.05) contrast(1.1)}
+:root[data-base=white] .c0.robot .scope .expose img{filter:url(#plate) contrast(1.14)}
+.c0 .scope{--reach:calc(var(--size)*.285)}
+.c0.costal .scope{--reach:calc(var(--size)*.345)}
+.art.c0:before,.art.c0 .beam,.art.c0 .lens{position:absolute;left:calc(var(--cx) + var(--size)*(var(--fromx) - .5));top:calc(var(--cy) + var(--size)*(var(--fromy) - var(--top)));transform:translate3d(var(--mx),var(--my),0);transition:transform .48s var(--ease);pointer-events:none}
+.art.c0.scanning:before,.art.c0.scanning .beam,.art.c0.scanning .lens{transition:none}
+.art.c0.scanning:before{background:radial-gradient(circle,#005aff 3%,#005affcb 15%,#005aff55 26%,transparent 38%)}
+.art.c0.scanning .beam{background:radial-gradient(circle,#c9eeff .45%,#48aeff 1.05%,#005bff97 3%,#005aff40 12%,transparent 31%),radial-gradient(ellipse 28% .22%,#92e5ff 4%,#318dffd9 37%,transparent),radial-gradient(ellipse 32% 2.5%,#006aff6e,transparent)}
+.art.c0 .lens{aspect-ratio:1;width:calc(var(--size)*.412);translate:-50% -50%;border-radius:50%;opacity:0;z-index:3}
+.art.c0.scanning .lens{opacity:var(--power);box-shadow:inset 0 0 0 1px #2f8fff63,inset 0 0 18px #005aff26,0 0 15px #005aff26}
+.art.c0.scanning .lens:before{content:"";position:absolute;inset:-4px;border-radius:50%;background:repeating-conic-gradient(from -1deg,#398efeaa 0deg .55deg,transparent .6deg 5deg);mask:radial-gradient(closest-side,transparent 96%,black 97%)}
+.art.c0.scanning .lens:after{content:"";position:absolute;inset:48.2%;border-radius:100%;border:1px solid #84dcff;box-shadow:0 0 5px #005aff}
+.aHead{display:flex;align-items:center;gap:clamp(16px,2.1vw,40px);margin:0 0 clamp(12px,2.25vh,30px)}
+.aHead .kicker{margin:0 0 0 4px}
+.anatomyTabs{display:flex;gap:1px;background:var(--panel);backdrop-filter:blur(20px);border:1px solid var(--line);padding:3px;border-radius:34px}
+.anatomyTabs button{font-size:13px;font-weight:500;color:var(--sub);border-radius:24px;height:27px;padding:0 13px}
+.anatomyTabs button[aria-pressed=true]{color:var(--paper);background:#343942}
+:root[data-base=white] .anatomyTabs button[aria-pressed=true]{background:#13161c;color:#f7f8fb}
+.anatomyTabs button:hover{color:var(--a)}
+@media(min-width:761px) and (max-width:960px){.c0.costal{--size:58vw;--cx:72%}.aHead{gap:13px}.anatomyTabs button{padding:0 10px}}
+@media(max-width:760px){.c0.costal{--size:min(86vw,41svh);--cy:44%;--cx:56%}.aHead{gap:10px;justify-content:flex-start;margin-bottom:12px}.aHead .kicker{margin:0;font-size:10px}.anatomyTabs button{height:27px;padding:0 11px;font-size:12px}.aHead .kicker:before{width:16px}.aHead .kicker{gap:8px}.aHead .kicker i{margin-left:0}.intro:has(.aHead){pointer-events:none}.intro:has(.aHead) :is(button,input){pointer-events:auto}}
+@media(max-width:360px){.aHead .kicker{font-size:9px;gap:5px;letter-spacing:.11em}.anatomyTabs button{padding:0 9px}}
+@media(prefers-reduced-motion:reduce){.art.c0:before,.art.c0 .beam,.art.c0 .lens,.c0 .scope{transition:none!important}}

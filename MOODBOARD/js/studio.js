@@ -6,18 +6,18 @@ const families=[
  ['Barlow Condensed','Barlow','Formato vertical','Su ancho permite titulares largos en historias y carteles estrechos. Usaría Manrope para acompañar el título con una frase corta.',400,600,600,-.023],
  ['IBM Plex Mono','Plex','Datos','Cada dígito ocupa el mismo ancho. Es útil para comparar medidas y alinear pies de figura bajo titulares en Space Grotesk.',400,400,400,-.052]
 ];
-const ice=[['Hielo','#EDF3FA'],['Niebla','#C5D3E5'],['Acero','#485D73'],['Tinta','#0C1624'],['Carmín','#E91836'],['Azul láser','#004CFF']];
+const ice=[['Plata azulada','#A8B6C6'],['Niebla','#8699AF'],['Acero','#263B50'],['Tinta','#0C1624'],['Carmín','#E91836'],['Azul láser','#004CFF']];
 const midnight=[['Aluminio','#BBC8DA'],['Pizarra','#8C9EB7'],['Titanio','#27364A'],['Noche','#09111F'],['Rojo coral','#FF4954'],['Azul iónico','#277AFF']];
 const schemes=[
  ['Radiografía','white',daylight,'Láminas y presentaciones',78,55],
  ['Grafito','black',evening,'Proyección y video',74,62],
- ['Hielo','white',ice,'Web y espacios',92,72],
+ ['Plata azulada','white',ice,'Web y espacios',92,72],
  ['Azul noche','black',midnight,'Portadas y redes',98,36]
 ];
 const ramps=[
- ['Grises','Fondos, capas y texto',['#FFFFFF','#F3F5F8','#DCE1E8','#C0C6CF','#949DA9','#717985','#59616E','#343942','#1A1E25','#08090B']],
- ['Azul eléctrico','Reflejos, luz y enfoque',['#ECF4FF','#D6E7FF','#ACCEFF','#77AAFF','#3985FF','#005AFF','#0045D8','#0637A1','#102858','#091733']],
- ['Rojo','Acentos y puntos de interés',['#FFF0F2','#FFDADD','#FFAFB6','#FF7E8B','#FF4954','#FF2437','#DA1025','#AF0E23','#761423','#3C0B14']]
+ ['Grises','Fondos, capas y texto',['#CED1D6','#BDC3CA','#B0B5BC','#A1A8B2','#949DA9','#717985','#59616E','#343942','#1A1E25','#08090B']],
+ ['Azul eléctrico','Reflejos, luz y enfoque',['#B9D0EF','#9EBFEB','#84ADF1','#77AAFF','#3985FF','#005AFF','#0045D8','#0637A1','#102858','#091733']],
+ ['Rojo','Acentos y puntos de interés',['#E4C6C9','#ECADB3','#F6939C','#FF7E8B','#FF4954','#FF2437','#DA1025','#AF0E23','#761423','#3C0B14']]
 ];
 let scheme=initialScheme,face=0,mass=460,specimen='Anatomía',applied=0,appliedMass=460;
 try{let st=JSON.parse(localStorage.getItem(key+'.type'));
@@ -30,8 +30,8 @@ function changeInk(base){
  const colors=schemes[scheme][2],night=base==='black';
  root.dataset.scheme=scheme;
  const set=(k,v)=>root.style.setProperty('--'+k,v);
- set('blue',colors[5][1]);set('hot',colors[4][1]);set('a',night?(scheme===3?'#91bdff':'#7bb2ff'):(scheme===2?'#0042C3':'#004dda'));
- set('paper',colors[night?0:3][1]);set('sub',colors[night?1:2][1]);set('bg',scheme===0?'#fafbfc':colors[night?3:0][1]);
+ set('blue',colors[5][1]);set('hot',colors[4][1]);set('a',night?(scheme===3?'#91bdff':'#7bb2ff'):(scheme===2?'#002F82':'#00368C'));
+ set('paper',colors[night?0:3][1]);set('sub',colors[night?1:2][1]);set('bg',colors[night?3:0][1]);
  if($('#schemeList')){$$('#schemeList button').forEach((el,i)=>el.setAttribute('aria-pressed',i===scheme));pickedInks()}
  return colors
 }

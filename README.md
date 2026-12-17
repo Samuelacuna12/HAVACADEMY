@@ -1,13 +1,13 @@
 # HAV Academy · Moodboard interactivo
 
-[Abrir el moodboard](https://yosoysamuelacuna.com/HAVACADEMY/MOODBOARD/) · [Órbita](https://yosoysamuelacuna.com/HAVACADEMY/MOODBOARD/#orbita) · [Costillas](https://yosoysamuelacuna.com/HAVACADEMY/MOODBOARD/#costillas) · [Tipo y color](https://yosoysamuelacuna.com/HAVACADEMY/MOODBOARD/#tipo-y-color)
+[Abrir el moodboard](https://yosoysamuelacuna.com/HAVACADEMY/MOODBOARD/) · [Precisión industrial](https://yosoysamuelacuna.com/HAVACADEMY/MOODBOARD/#precision-industrial) · [Órbita](https://yosoysamuelacuna.com/HAVACADEMY/MOODBOARD/#orbita) · [Costillas](https://yosoysamuelacuna.com/HAVACADEMY/MOODBOARD/#costillas) · [Tipo y color](https://yosoysamuelacuna.com/HAVACADEMY/MOODBOARD/#tipo-y-color)
 
 Estudio de dirección visual para la academia del Dr. Hugo Aguilar. La selección propone preguntas para espacios, web, presentaciones, comunicaciones y redes. La identidad sigue abierta.
 
 ## Presentar
 
 1. Abre el enlace en Chrome y activa la pantalla completa desde la esquina superior derecha.
-2. Recorre el robot con el puntero. Cambia a Costillas y compara las dos capas. En una pantalla táctil, desliza el dedo sobre la figura.
+2. Elige Titanio o Carbón desde Luz y color. Recorre el robot con el puntero. Cambia a Costillas y compara las dos capas. En una pantalla táctil, desliza el dedo sobre la figura.
 3. Gira la esfera en Órbita. Puedes ponerla en pausa, usar las flechas y abrir la referencia seleccionada. La rotación automática respeta los ajustes de movimiento reducido.
 4. En Tipo y color, escribe una palabra, elige una familia y una paleta. Usa Probar en portada o Exportar estudio.
 5. Guarda referencias con el marcador. En Selección puedes añadir notas y exportarlas. Se guardan solo en el navegador de ese dispositivo.

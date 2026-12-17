@@ -1,0 +1,84 @@
+/* Superficies planas. El haz azul y la radiografía quedan dentro de la ilustración. */
+:root[data-base=white]{--panel:#bbc1c9;--field:#969ea9;--edge:#717986;--sub:#323944;--a:#003dba}
+:root[data-base=black]{--panel:#1a1d22;--field:#262b33;--edge:#41464e}
+:root[data-base] :is(.stage,.space,.page,.ribs){background:var(--bg)}
+:root[data-base] :is(.stage,.space,.page,.ribs,header) *{backdrop-filter:none}
+:root[data-base] :is(.stage,.space,.page,.ribs,header) :is(.round,.target,.tile,.solid,.sourceTag,.big,.kicker,.panel,.anatomyTabs,.depth,nav,nav button,.saveNav,.intro p){text-shadow:none;box-shadow:none}
+:root[data-base] .sourceTag span:last-child:after,:root[data-base] #light{background:var(--panel);box-shadow:none;border:1px solid var(--line)}
+:root .stage .art:after,:root .ribs:after{display:none}
+:root[data-base] .stage .art{background:var(--bg);container-type:size;inset:0 0 calc(var(--base) + var(--rail) + 60px);height:auto}
+:root[data-base] .stage .art img{mask:none}
+:root[data-base] .stage .art .scan{mix-blend-mode:normal}
+:root[data-base] .stage .art.c4 img{width:min(119vw,calc((100cqh - var(--head))*2.01));height:auto;left:67%;translate:-45% 0;top:auto;bottom:max(-5cqh,-2vw);clip-path:url(#industrial);filter:brightness(.91) contrast(.93) saturate(calc(.12 + var(--power)*1.45))}
+:root[data-base=black] .stage .art.c4 img{filter:brightness(1.06) contrast(.83) saturate(calc(.2 + var(--power)*1.36))}
+:root[data-base] .stage .art.c0{--size:min(46vw,86cqh);--cx:68%;--cy:calc(100% - var(--size)*.584)}
+:root[data-base] .stage .art.c0.robot .scan{inset:auto;left:calc(var(--cx) - var(--size)*.5);top:calc(var(--cy) - var(--size)*var(--top));width:var(--size);height:var(--size);clip-path:url(#skull)}
+:root[data-base] .stage .c0.robot .scan img{left:50%;top:41.6%;width:100%;height:auto}
+:root[data-base] .stage .art.c0.costal{--size:min(47vw,85cqh);--cy:56%}
+:root[data-base=white] .stage .art.c0.costal .scan{mix-blend-mode:multiply}
+:root[data-base=black] .stage .art.c0.costal .scan{mix-blend-mode:lighten}
+:root[data-base] .art.c0:before{display:none}
+:root[data-base] .art.c0 .beam{width:calc(.47 * var(--size));background:radial-gradient(circle,#53b5ff 2.5%,#005aff 3%,#005affb3 11%,transparent 34%);mix-blend-mode:normal}
+:root .c0 .scope .expose{mask-image:radial-gradient(circle calc(var(--reach)*.70) at var(--spot),#000 98%,transparent 99%)}
+:root .c0 .scope .veil{mask-image:radial-gradient(circle calc(var(--reach)*.70) at var(--spot),transparent 98%,#000 99%)}
+:root .art.c0 .lens{width:calc(.40 * var(--size));box-shadow:inset 0 0 0 1px #005aff}
+:root .art.c0.costal .lens{width:calc(.484 * var(--size))}
+:root[data-base] .stage .art:is(.c1,.c2,.c3) .scan{inset:var(--head) var(--g) 0 49%;background:#090b10;opacity:1}
+:root[data-base] .stage .art:is(.c1,.c2,.c3) img,:root[data-base] .ribArt img{inset:0;width:100%;height:100%;mix-blend-mode:normal;object-fit:cover;filter:brightness(.82) saturate(calc(.2 + var(--power)*1.2));opacity:var(--transmission)}
+:root[data-base] .stage .art.c1 img{filter:hue-rotate(34deg) brightness(.81) saturate(calc(.12 + var(--power)*1.6))}
+:root[data-base] .stage .art.c2 img,:root[data-base] .ribArt img{object-position:72% center}
+:root[data-base] .stage .art:not(.c0) .scan,:root[data-base] .ribs .ribArt{filter:none;mix-blend-mode:normal}
+:root[data-base] .stage:has(.c1,.c2,.c3) .sourceTag{right:calc(var(--g) + 30px);top:auto;bottom:calc(var(--base) + var(--rail) + 80px)}
+:root .tile:after{background:#05080e55}
+:root .tile b{background:#0b0e13;padding:5px 9px;margin:-6px -7px;border-radius:3px;color:#c5cbd4}
+:root .tile .active{box-shadow:none}
+:root .railHead .hair{background:var(--edge)}
+:root[data-base] .typeStage{background:var(--panel)}
+:root .glassCrop{mask:none}
+:root .glassCrop img{opacity:.2}
+:root .ribs .ribArt{inset:var(--head) var(--g) 95px 51%;width:auto;height:auto;background:#08090b;overflow:hidden}
+:root .ribs .ribBody{width:min(46%,610px)}
+:root[data-base] .space .world{background:var(--field);box-shadow:0 0 0 1px var(--edge)}
+:root .space .world:before{display:none}
+@media(min-width:761px){
+ :root .stage .depth{left:68%;bottom:calc(var(--base) + var(--rail) + 78px);background:var(--panel)}
+ :root .intro{width:45.5%}
+ :root[data-base] .stage .art.c0.robot{--size:min(49vw,calc(100cqh - var(--head)))}
+ :root[data-base] .stage .art.c0.costal{--size:min(45vw,78cqh);--cy:54%}
+ :root .intro p{max-width:min(98%,24.5em)}
+ :root .big{font-size:clamp(50px,min(7.52vw,13svh),164px)}
+}
+@media(max-width:960px) and (min-width:761px){
+ :root[data-base] .stage .art.c4 img{left:70%}
+ :root .intro .btns{gap:12px}
+ :root .intro .btns .solid{padding:0 14px}
+ :root .intro .btns :is(.solid,.flat){font-size:12px}
+ :root .aHead{flex-wrap:wrap;gap:9px}
+ :root[data-base] .stage .art.c0{--cx:72%}
+}
+@media(max-width:760px){
+ :root .stage{height:auto;min-height:100svh;padding:124px 0 16px;display:flex;flex-direction:column;gap:14px;--art-height:clamp(215px,calc(100svh - 612px),380px)}
+ :root[data-base] .stage .art{position:relative;inset:auto;height:var(--art-height);width:100%;flex:none}
+ :root .stage .heroBody,:root .stage .reel,:root .stage .depth{position:relative;inset:auto;transform:none}
+ :root .stage .heroBody{padding:0 var(--g)}
+ :root .stage .intro{padding:0}
+ :root .stage .reel{margin:auto var(--g) 0}
+ :root .stage .depth{margin:0 auto}
+ :root .stage .railHead{margin-bottom:9px}
+ :root .stage .heroImg{inset:124px var(--g) auto;height:var(--art-height)}
+ :root[data-base] .stage .art.c0{--size:min(85vw,99cqh);--cx:58%}
+ :root[data-base] .stage .art.c0.costal{--size:min(84vw,100cqh);--cy:50%}
+ :root[data-base] .stage .art.c4 img{width:174cqh;top:auto;bottom:0;left:56%}
+ :root[data-base] .stage .art:is(.c1,.c2,.c3) .scan{inset:0 var(--g)}
+ :root[data-base] .stage .sourceTag,:root[data-base] .stage:has(.c1,.c2,.c3) .sourceTag{inset:134px auto auto calc(var(--g) + 9px)}
+ :root .stage .sourceTag span:last-child{display:none}
+ :root .stage .sourceTag:is(:hover,:focus-visible) span:last-child{display:block}
+ :root .ribs{padding-top:124px}
+ :root .ribs .ribArt{position:relative;inset:auto;height:34svh;margin-bottom:30px}
+ :root .ribs .ribBody{width:100%}
+}
+:root .stage .tile .meta{background:#0b0e13;padding:2px 5px;margin:-3px -4px;border-radius:3px}
+@media(min-width:761px) and (max-width:990px){
+ :root[data-base] .stage .art.c0.robot{--size:min(58vw,calc(100cqh - var(--head)))}
+ :root .stage .depth{left:72%}
+}

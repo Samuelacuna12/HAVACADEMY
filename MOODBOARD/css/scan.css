@@ -14,16 +14,15 @@
 .c0.costal .scan img{width:var(--size);height:auto;top:var(--cy);left:var(--cx);translate:-50% -50%!important;mask:none}
 .c0.costal .scan{mix-blend-mode:screen}
 :root[data-base=white] .c0.costal .scan{mix-blend-mode:multiply}
-:root[data-base=white] .c0.costal img{filter:grayscale(1) invert(1) contrast(1.14)}
-:root[data-base=white] .c0.costal .scope .expose img{filter:grayscale(1) brightness(1.5) invert(1) contrast(1.1)}
-:root[data-base=black] .c0 .scope .expose img{filter:grayscale(1) brightness(1.05) contrast(1.1)}
-:root[data-base=white] .c0.robot .scope .expose img{filter:url(#plate) contrast(1.14)}
+:root[data-base=white] .c0.costal img{filter:grayscale(1) invert(1) contrast(1.06)}
+:root[data-base=white] .c0.costal .scope .expose img{filter:grayscale(1) brightness(1.36) invert(1) brightness(.63)}
+:root[data-base=black] .c0 .scope .expose img{filter:grayscale(1) brightness(.77)}
+:root[data-base=white] .c0.robot .scope .expose img{filter:url(#plate)}
 .c0 .scope{--reach:calc(var(--size)*.285)}
 .c0.costal .scope{--reach:calc(var(--size)*.345)}
 .art.c0:before,.art.c0 .beam,.art.c0 .lens{position:absolute;left:calc(var(--cx) + var(--size)*(var(--fromx) - .5));top:calc(var(--cy) + var(--size)*(var(--fromy) - var(--top)));transform:translate3d(var(--mx),var(--my),0);transition:transform .48s var(--ease);pointer-events:none}
 .art.c0.scanning:before,.art.c0.scanning .beam,.art.c0.scanning .lens{transition:none}
-.art.c0.scanning:before{background:radial-gradient(circle,#005aff 3%,#005affcb 15%,#005aff55 26%,transparent 38%)}
-.art.c0.scanning .beam{background:radial-gradient(circle,#c9eeff .45%,#48aeff 1.05%,#005bff97 3%,#005aff40 12%,transparent 31%),radial-gradient(ellipse 28% .22%,#92e5ff 4%,#318dffd9 37%,transparent),radial-gradient(ellipse 32% 2.5%,#006aff6e,transparent)}
+.art.c0.scanning .beam{background:radial-gradient(circle,#69b5ff .45%,#48aeff 1.05%,#005bff97 3%,#005aff40 12%,transparent 31%),radial-gradient(ellipse 28% .22%,#64b4ff 4%,#318dffd9 37%,transparent),radial-gradient(ellipse 32% 2.5%,#006aff6e,transparent)}
 .art.c0 .lens{aspect-ratio:1;width:calc(var(--size)*.412);translate:-50% -50%;border-radius:50%;opacity:0;z-index:3}
 .art.c0.scanning .lens{opacity:var(--power);box-shadow:inset 0 0 0 1px #2f8fff63,inset 0 0 18px #005aff26,0 0 15px #005aff26}
 .art.c0.scanning .lens:before{content:"";position:absolute;inset:-4px;border-radius:50%;background:repeating-conic-gradient(from -1deg,#398efeaa 0deg .55deg,transparent .6deg 5deg);mask:radial-gradient(closest-side,transparent 96%,black 97%)}
@@ -33,9 +32,43 @@
 .anatomyTabs{display:flex;gap:1px;background:var(--panel);backdrop-filter:blur(20px);border:1px solid var(--line);padding:3px;border-radius:34px}
 .anatomyTabs button{font-size:13px;font-weight:500;color:var(--sub);border-radius:24px;height:27px;padding:0 13px}
 .anatomyTabs button[aria-pressed=true]{color:var(--paper);background:#343942}
-:root[data-base=white] .anatomyTabs button[aria-pressed=true]{background:#13161c;color:#f7f8fb}
+:root[data-base=white] .anatomyTabs button[aria-pressed=true]{background:#13161c;color:#c6cbd1}
 .anatomyTabs button:hover{color:var(--a)}
 @media(min-width:761px) and (max-width:960px){.c0.costal{--size:58vw;--cx:72%}.aHead{gap:13px}.anatomyTabs button{padding:0 10px}}
 @media(max-width:760px){.c0.costal{--size:min(86vw,41svh);--cy:44%;--cx:56%}.aHead{gap:10px;justify-content:flex-start;margin-bottom:12px}.aHead .kicker{margin:0;font-size:10px}.anatomyTabs button{height:27px;padding:0 11px;font-size:12px}.aHead .kicker:before{width:16px}.aHead .kicker{gap:8px}.aHead .kicker i{margin-left:0}.intro:has(.aHead){pointer-events:none}.intro:has(.aHead) :is(button,input){pointer-events:auto}}
 @media(max-width:360px){.aHead .kicker{font-size:9px;gap:5px;letter-spacing:.11em}.anatomyTabs button{padding:0 9px}}
 @media(prefers-reduced-motion:reduce){.art.c0:before,.art.c0 .beam,.art.c0 .lens,.c0 .scope{transition:none!important}}
+/* Los paneles de titanio no emiten blanco. El vidrio conserva sus reflejos. */
+:root[data-base=white]{--panel:rgb(191 197 205 / calc(.97 - var(--glass-level)*.52));--line:#1c243439;scrollbar-color:#717780 #b0b5bc}
+:root[data-base=white] .c0.robot :is(.scan,.scope) img{filter:url(#plate);mix-blend-mode:normal}
+:root[data-base=white] .c0.robot .scope .expose img{filter:url(#plate) brightness(1.03)}
+:root[data-base=white] .c0.robot .scope .veil{opacity:.78}
+:root[data-base=white] .c0.costal .scope .veil img{filter:grayscale(1) invert(1) brightness(.58)}
+:root[data-base=white] .c0.costal .scan img{mix-blend-mode:normal}
+:root[data-base=white] .c0 .beam{filter:brightness(.93)}
+:root[data-base=white] .sourceTag span:last-child:after{background:#bdc3cbe0}
+:root[data-base=white] :is(.sourceTag small,.intro p,.home small,.railHead .micro,.kicker i){color:#262c36}
+:root[data-base=white] .art:not(.c0) .scan{mix-blend-mode:multiply}
+:root[data-base=white] :is(.c1,.c2,.c3,.c4) img{mix-blend-mode:normal}
+:root[data-base=white] :is(.card .visual>img,.pairImg>img,.satellite img,.peek img,.peek video){filter:brightness(.79)}
+:root[data-base=white] .anatomyTabs button:not([aria-pressed=true]){color:#202633}
+:root[data-base=white] #light{background:rgb(187 193 202 / calc(.98 - var(--glass-level)*.22))}
+:root[data-base=white] #bases i{background:#b0b5bc;border-color:#858a93}
+:root[data-base=white] #bases button:nth-child(2) i{background:#08090b}
+:root[data-base=white] .ribs .ribArt{mix-blend-mode:multiply}
+:root[data-base=black] :is(.c0 .scan img,.c0 .scope .veil img){filter:url(#plate) brightness(.88)}
+:root[data-base=black] .c0 .scope .expose img{filter:url(#plate) brightness(.93)}
+:root[data-base=black] .c0.costal .scan img{filter:grayscale(1) brightness(.69)}
+:root[data-base=black] .c0.costal .scope img{filter:grayscale(1) brightness(.73)}
+:root[data-base=black] .c0.costal .scan{mix-blend-mode:lighten}
+:root[data-base=black] .c0 .beam{filter:brightness(.84)}
+:root[data-base=black] :is(.card .visual>img,.pairImg>img,.satellite img,.peek img,.peek video){filter:brightness(.72)}
+:root[data-base=black] :is(.intro p,.ribBody p,.home small,.railHead .micro,.trial,.rcredit small,.sourceTag small,.saveNav .digits){color:#9ea6b2}
+:root #overlay :is(.picture>img,.theater video,.cinema video,.thumbs img){filter:brightness(.80)}
+:root #toast{background:#263141;color:#c5cad2}
+:root #lightBtn path{fill:#aeb4bf}
+:root :is(.tile,.tile .meta,.flag,.visual .badge,.playlabel){color:#c1c6ce}
+
+:root #large .scrollzoom img,:root #overlay :is(video,iframe,.related img){filter:brightness(.8)}
+:root .divide,:root .divide svg{background:#afb6c1}
+:root #overlay .picture:hover img{filter:brightness(.80)}

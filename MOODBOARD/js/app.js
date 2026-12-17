@@ -19,7 +19,7 @@ const source=n=>[7,13,14,15,33].includes(n)?'Búsqueda':n<=12?'Dribbble':n===16?
 const all=records.map(([n,title,author,raw,theme,read,idea,tags,film,adobe])=>({n,title,author,ids:raw?raw.split(' '):[],theme,read,idea,tags:tags.split(','),film,adobe,src:source(n),url:sources[n-1],ch:chapters.findIndex(c=>c.ids.includes(n))}));
 const ref=n=>all.find(r=>r.n===+n),owner=id=>all.find(r=>r.ids.includes(id)),moving=r=>r.ids.some(x=>info[x].v);
 const seqs=['Perfil','Encuentro','Mano','Gesto','Conjunto','Rostros','Capas del perfil','Capas del cuerpo','Capas de la sala','Proceso 3D','Modelo de mano','Créditos'];
-let depth=0;let storeOK=true,saved=[],notes={},pairs={},section=0,ch=0,filter=-1,query='',kind='Todas',use='Todos',lane=0,compare=false,pos=50,focusRef=null,viewPos=0,queue=[],mode='',tTimer,dustFrame,frame,tabBefore;
+let depth=0;let storeOK=true,saved=[],notes={},pairs={},section=0,ch=0,filter=-1,query='',kind='Todas',use='Todos',lane=0,compare=false,pos=50,focusRef=null,viewPos=0,queue=[],mode='',tTimer,frame,tabBefore;
 const key='hav-hugo-atlas.v1';
 try{let state=JSON.parse(localStorage.getItem(key)||'{}');saved=(state.saved||[]).filter(ref);notes=state.notes||{};pairs=state.pairs||{}}catch{storeOK=false}
 function persist(){try{localStorage.setItem(key,JSON.stringify({saved,notes,pairs}))}catch{storeOK=false;toast('Almacenamiento temporal. Exporta tus notas antes de cerrar.')}}
@@ -31,7 +31,7 @@ function drawHeader(){
 }
 function go(s,c=-1){section=Number(s);filter=+c;query='';kind='Todas';use='Todos';if(section===2)compare=false;paint();window.scrollTo(0,0)}
 function paint(){
- clearPlanet?.();clearScan?.();cancelAnimationFrame(dustFrame);drawHeader();
+ clearPlanet?.();clearScan?.();drawHeader();
  if(section===0)home();else if(section===2)cross();else if(section===3)riboss();else if(section===5)studio();else if(section===6)planet();else archive();
 }
 function appear(el){if(!reduced.matches)el.animate([{opacity:.3,transform:'translateY(9px)'},{opacity:1,transform:'none'}],{duration:300,easing:'cubic-bezier(.23,1,.32,1)'})}
@@ -39,19 +39,19 @@ function home(){
  let c=chapters[ch],r=ref(c.at),[a,b]=c.title.split(' '),credit=[['Robot Anatomy','Yauhen Kavaleu'],['Hologram','WantLine'],['Estudio de arcos','Imagen generada con IA'],['The Neuraverse','NEURA Robotics'],['4NE1 Teaser','Studio Float']][ch];
  if(!ch&&bones){credit=['Estudio costal','Imagen con IA'];a='Arcos';b='costales'}
  main.innerHTML=`<section class="stage">
- ${anatomyScene(c,credit)}<canvas id="dust" aria-hidden="true"></canvas>
+ ${anatomyScene(c,credit)}
  <div class="heroBody"><div class="intro">
  <div class="aHead"><div class="kicker">Territorio ${pad(ch+1)} <i>/ 05</i></div>${!ch?anatomyTabs():""}</div>
  <h1 class="big">${a} <em>${b}</em></h1><p>${!ch?(bones?'Recorre las costillas para ver cómo se unen el vidrio y el metal bajo la superficie.':'Recorre la cabeza con el cursor o el dedo para revelar el mecanismo bajo el vidrio.'):c.summary}</p>
  <div class="btns"><button class="solid" data-a="collection">Ver ${c.ids.length} referencias ${I('next',18)}</button><button class="flat" data-a="reel"><span class="play">${I('play',15)}</span>Ver secuencia</button></div>
  </div></div>
- <button class="sourceTag" data-a="cover" aria-label="Abrir ${credit[0]}"><svg class="leader" aria-hidden="true" viewBox="0 0 110 44" preserveAspectRatio="none"><path d="M0 3 H54 L94 43 H110" fill="none" stroke="currentColor" stroke-width=".9"/><circle cx="2" cy="3" r="2.8" fill="white"/></svg><span class="target">${I('plus',19)}</span><span><b>${credit[0]}</b><small>${credit[1]}</small></span></button>
+ <button class="sourceTag" data-a="cover" aria-label="Abrir ${credit[0]}"><svg class="leader" aria-hidden="true" viewBox="0 0 110 44" preserveAspectRatio="none"><path d="M0 3 H54 L94 43 H110" fill="none" stroke="currentColor" stroke-width=".9"/><circle cx="2" cy="3" r="2.8" fill="currentColor"/></svg><span class="target">${I('plus',19)}</span><span><b>${credit[0]}</b><small>${credit[1]}</small></span></button>
  ${ch===0?'<div class="depth"><button data-a="depth" data-v="-100">Estructura</button><input aria-label="Capas de la figura, desde la estructura hasta la cubierta de vidrio" type="range" min="-100" max="100" step="1" value="'+depth+'" id="depth" title="Desliza para explorar las capas"><button data-a="depth" data-v="100">Vidrio</button></div>':''}
  <div class="reel"><div class="spread railHead"><div class="micro">${I('layers',16)} Territorios visuales</div><div class="hair"></div><div class="tools">${B('turn','Territorio anterior','prev','-1','compact',17)}${B('turn','Siguiente territorio','next','1','compact',17)}</div></div>
  <div class="rail" aria-label="Elegir territorio">${chapters.map((t,j)=>`<button data-a="chapter" data-v="${j}" class="tile" aria-pressed="${j===ch}">${img(t.thumb,'',true)}<span class="row"><span class="meta">${pad(j+1)}</span>${ch===j?'<i class="active"></i>':''}</span><b>${t.title}</b></button>`).join('')}</div></div></section>`;
  if(!ch){setDepth(depth);scanMount()}fitHeading();document.fonts?.ready.then(fitHeading);if(innerWidth<761){let rail=$('.rail');rail.scrollLeft=$('.tile[aria-pressed=true]').offsetLeft-rail.offsetLeft-16}
  if(!reduced.matches){
- appear($('.intro'));$('.art').animate([{opacity:.3},{opacity:1}],{duration:500,easing:'ease-out'});glow()
+ appear($('.intro'));$('.art').animate([{opacity:.3},{opacity:1}],{duration:500,easing:'ease-out'})
  }
  swipe($('.stage'),d=>change(ch+d))
 }
@@ -66,20 +66,6 @@ function setDepth(value){
 function centerTabs(){let sel=$('.tabs [aria-pressed=true]');if(sel){let row=sel.parentNode;row.scrollLeft=sel.offsetLeft-row.offsetLeft-(row.clientWidth-sel.clientWidth)/2}}
 function change(i){let target=(+i+5)%5;if(target===ch)return;ch=target;let old=document.activeElement?.dataset?.a;paint();if(['turn','chapter'].includes(old))$('.tile[aria-pressed=true]').focus({preventScroll:true})}
 function swipe(el,handler){let tx,ty;el.addEventListener('touchstart',e=>{if(e.target.closest('.rail,video,input,button:not(.heroImg):not(.picture)')||e.touches.length!==1)return;tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});el.addEventListener('touchend',e=>{if(tx==null)return;let dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.4)handler(dx>0?-1:1)},{passive:true})}
-function glow(){
- let el=$('#dust'),ctx=el.getContext('2d'),stage=$('.stage'),w,h,x=0,y=0,px=0,py=0,last=0;
- const points=Array.from({length:70},()=>[Math.random(),Math.random(),Math.random()*2+.3,Math.random()*6]);
- stage.onpointermove=e=>{if(e.pointerType==='mouse'){x=e.clientX/innerWidth-.5;y=e.clientY/innerHeight-.5}};
- function render(t){
- if(!el.isConnected||reduced.matches)return;dustFrame=requestAnimationFrame(render);
- if(document.hidden||viewer.open||t-last<33)return;last=t;
- if(w!==el.clientWidth||h!==el.clientHeight){w=el.width=el.clientWidth;h=el.height=el.clientHeight}
- ctx.clearRect(0,0,w,h);px+=(x-px)*.12;py+=(y-py)*.12;
- for(const [u,v,r,m] of points){let a=w*(.35+u*.65)+px*r*17+Math.cos(t*.00025+m)*6,b=((v+1-t*.000008*r%1)%1)*h+py*r*13;
- ctx.fillStyle=(root.dataset.base==='white'?'rgba(0,82,194,':'rgba(213,235,255,')+(.17+.13*Math.cos(t*.0007+m))+')';ctx.beginPath();ctx.arc(a,b,r*.68,0,6.29);ctx.fill()}
- }
- dustFrame=requestAnimationFrame(render)
-}
 const mkTabs=(arr,current,action,offset=0)=>`<div class="tabs">${arr.map((t,j)=>`<button data-a="${action}" data-v="${j+offset}" aria-pressed="${j+offset===current}">${t}</button>`).join('')}</div>`;
 function selectBox(id,arr,val,title){return `<label class="select"><select aria-label="${title}" id="${id}">${arr.map(([v,t])=>`<option value="${v}" ${val==v?'selected':''}>${esc(t)}</option>`).join('')}</select>${I('down',15)}</label>`}
 function list(){
@@ -127,7 +113,7 @@ function toggleSave(n){
  if(viewer.open){let p=$('#mynote');if(p)p.innerHTML=saved.includes(n)?note(n):''}
 }
 function download(){
- let result=['HAV Academy · Dr. Hugo Aguilar','Moodboard / Selección de referencias','Solo exploración visual. Revisar permisos con cada autor antes de publicar.','','Tipografía de portada · '+families[applied][0]+' '+appliedMass,'Paleta en estudio · '+schemes[scheme][0],...swatches.map(([name,code])=>name+' · '+code),'Fondo '+(root.dataset.base==='white'?'blanco':'negro')+' · Luz azul '+power.value+' % · Transparencia '+glass.value+' %',''];
+ let result=['HAV Academy · Dr. Hugo Aguilar','Moodboard / Selección de referencias','Solo exploración visual. Revisar permisos con cada autor antes de publicar.','','Tipografía de portada · '+families[applied][0]+' '+appliedMass,'Paleta en estudio · '+schemes[scheme][0],...swatches.map(([name,code])=>name+' · '+code),'Fondo '+(root.dataset.base==='white'?'titanio':'carbón')+' · Luz azul '+power.value+' % · Transparencia '+glass.value+' %',''];
  for(let n of saved){let r=ref(n);result.push(r.title+' — '+r.author,chapters[r.ch].title+' / '+r.tags.join(' · '),r.url,r.read,r.idea,...(r.ids.length?['Colores de la portada  '+info[r.ids[0]].p.join('  ')]:[]),'Mi nota — '+(notes[n]||'Sin nota'),'','─────────────────────────────────────────','')}
  let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+result.join('\r\n')],{type:'text/plain;charset=utf-8'}));a.download='HAV - Selección visual.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),8000)
 }
@@ -247,8 +233,8 @@ window.addEventListener('keydown',e=>{
 document.addEventListener('DOMContentLoaded',()=>{paint();reduced.addEventListener('change',()=>{if([0,6].includes(section))paint()})})
 
 const root=document.documentElement,panel=$('#light'),bulb=$('#lightBtn'),power=$('#power'),glass=$('#glass');
-const daylight=[['Blanco','#FFFFFF'],['Plata','#DCE1E8'],['Grafito','#59616E'],['Negro','#08090B'],['Rojo','#FF2437'],['Azul eléctrico','#005AFF']];
-const evening=[['Plata','#C0C6CF'],['Acero','#949DA9'],['Grafito','#343942'],...daylight.slice(3)];
+const daylight=[['Titanio','#B0B5BC'],['Acero','#818992'],['Grafito','#303741'],['Negro','#08090B'],['Rojo','#FF2437'],['Azul eléctrico','#005AFF']];
+const evening=[['Plata','#B5BBC4'],['Acero','#949DA9'],['Grafito','#343942'],...daylight.slice(3)];
 let swatches,initialScheme=-1;
 function paletteFor(base){
  let next=changeInk(base);
@@ -265,7 +251,7 @@ function lighting(base=root.dataset.base){
  root.style.setProperty('--transmission',1-.48*(glass.value/100)**3);
  $('#lum').textContent=power.value+' %';$('#pct').textContent=glass.value+' %';
  $$('#bases button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.base===base));
- $('meta[name="theme-color"]').content=base==='white'?'#FAFBFC':'#08090B';
+ $('meta[name="theme-color"]').content=getComputedStyle(root).getPropertyValue('--bg').trim();
 }
 function showLight(on,focus=false){
  panel.hidden=!on;bulb.setAttribute('aria-expanded',String(on));

@@ -1,7 +1,7 @@
 // Ejecutar con Node.js desde la carpeta del repositorio.
 const fs=require('node:fs'),path=require('node:path');
 const root=path.join(__dirname,'..','MOODBOARD');
-const read=f=>fs.readFileSync(path.join(root,f),'utf8');
+const read=f=>fs.readFileSync(path.join(root,f.split('?')[0]),'utf8');
 const base64=f=>fs.readFileSync(path.join(root,f)).toString('base64');
 const css=f=>read(f).replace(/url\(\.\.\/(fonts\/[^)]+)\)/g,(_,font)=>'url(data:font/woff2;base64,'+base64(font)+')');
 const single=read('index.html')
